@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/styleAdmin_65134116.css?v=65134116" rel="stylesheet" />
+</head>
+
+<body style="margin-top:0px;">
+    <div id="banner" style="top:0px;">HỆ THỐNG QUẢN LÝ CÔNG NHÂN</div>
+    <div id="menu" style="margin-top:10px;">
+        <div>
+            @if (Session["User"] != null)
+            {
+                <span style="color:white; margin-left:15px">
+                    Xin chào, <b>@Session["User"]</b>
+                </span>
+                <span>&nbsp;|&nbsp;</span>
+                @Html.ActionLink("ĐĂNG XUẤT", "Logout", "TaiKhoans_65134116",
+                    null, new { style = "color:white" })
+            }
+            <span>&nbsp;|&nbsp;</span>
+
+            @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+            {
+                @Html.ActionLink("THÊM MỚI", "Create", "CongNhans_65134116")
+                <span>&nbsp;|&nbsp;</span>
+            }
+
+            @Html.ActionLink("DANH SÁCH CÔNG NHÂN", "Index", "CongNhans_65134116")
+            <span>&nbsp;|&nbsp;</span>
+
+            @Html.ActionLink("TÌM KIẾM", "TimKiem_65134116", "CongNhans_65134116")
+            <span>&nbsp;|&nbsp;</span>
+
+            @if (Session["User"] != null)
+            {
+                @Html.ActionLink(
+                    "BẢNG LƯƠNG",
+                    "Index",
+                    "BangLuongs_65134116",
+                    null,
+                    new { style = "color:white; margin-left:10px;" }
+                )
+            }
+            <span>&nbsp;|&nbsp;</span>
+
+            @if (Session["User"] != null)
+            {
+                @Html.ActionLink(
+                    "BẢNG CHẤM CÔNG",
+                    "Index",
+                    "ChamCongs_65134116",
+                    null,
+                    new { style = "color:white; margin-left:10px;" }
+                )
+            }
+            <span>&nbsp;|&nbsp;</span>
+
+            @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+            {
+                @Html.ActionLink("➕ TẠO TÀI KHOẢN",
+                    "Register_65134116",
+                    "TaiKhoans_65134116",
+                    null,
+                    new { style = "color:white; margin-left:10px;" })
+            }
+
+
+        </div>
+    </div>
+
+    <div id="content">
+        @RenderBody()
+    </div>
+    <div id="footer">
+        Copyright &copy; @DateTime.Now.Year
+    </div>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿@model Project_QLCN_65134116.Models.ChamCong
+@{
+    ViewBag.Title = "Xóa chấm công";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<div class="container mt-4" style="max-width:800px">
+    <h2 class="text-center text-danger">XÁC NHẬN XÓA</h2>
+
+    <div class="alert alert-warning mt-3">
+        Bạn có chắc chắn muốn xóa bản chấm công của
+        <b>@Model.CongNhan.HoTen</b>
+        ngày <b>@Model.NgayLam.ToString("dd/MM/yyyy")</b>?
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="text-center">
+            <button type="submit" class="btn btn-danger">🗑 Xóa</button>
+            @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

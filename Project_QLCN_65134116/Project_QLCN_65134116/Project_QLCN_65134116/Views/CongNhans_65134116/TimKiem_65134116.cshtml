@@ -1,0 +1,125 @@
+﻿@model IEnumerable<Project_QLCN_65134116.Models.CongNhan>
+
+@{
+    ViewBag.Title = "TimKiem_65134116";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+
+    var grid = new WebGrid(
+        source: Model,
+        canPage: true,
+        rowsPerPage: 5
+    );
+}
+
+<h2 class="text-center">TÌM KIẾM CÔNG NHÂN</h2>
+
+@using (Html.BeginForm("TimKiem_65134116", "CongNhans_65134116", FormMethod.Post))
+{
+    <div class="row">
+
+        <div class="col-md-4">
+            <label>Họ tên</label>
+            <input type="text" name="hoTen" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label>Giới tính</label>
+            <select name="gioiTinh" class="form-control">
+                <option value="">-- Tất cả --</option>
+                <option value="true">Nam</option>
+                <option value="false">Nữ</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label>Quốc gia</label>
+            <input type="text" name="quocGia" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label>Bộ phận</label>
+            @Html.DropDownList("maBoPhan", (SelectList)ViewBag.MaBoPhan, "-- Tất cả --", new { @class = "form-control" })
+        </div>
+
+        <div class="col-md-4">
+            <label>Chuyên môn</label>
+            @Html.DropDownList("maChuyenMon", (SelectList)ViewBag.MaChuyenMon, "-- Tất cả --", new { @class = "form-control" })
+        </div>
+
+        <div class="col-md-12 text-center" style="margin-top:15px">
+            <button type="submit" class="btn btn-primary">🔍 Tìm kiếm</button>
+            @Html.ActionLink("Làm mới", "TimKiem_65134116", null, new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+}
+
+<hr />
+<h4>KẾT QUẢ TÌM KIẾM</h4>
+
+@grid.GetHtml(
+    tableStyle: "table table-bordered table-hover",
+    headerStyle: "thead-dark",
+    footerStyle: "text-center",
+    columns: new[]
+    {
+        grid.Column(
+            header: "STT",
+            format: (item) => item.WebGrid.Rows.IndexOf(item) + 1
+        ),
+
+        grid.Column("HoTen", "Họ tên"),
+
+        grid.Column(
+            "NgaySinh",
+            "Ngày sinh",
+            format: @<text>@item.NgaySinh</text>
+        ),
+
+        grid.Column(
+            "GioiTinh",
+            "Giới tính",
+            format: @<text>@(item.GioiTinh ? "Nam" : "Nữ")</text>
+        ),
+
+        grid.Column("QuocGia", "Quốc gia"),
+
+        grid.Column(
+            "BoPhan.TenBoPhan",
+            "Bộ phận"
+        ),
+
+        grid.Column(
+            "ChuyenMon.TenChuyenMon",
+            "Chuyên môn"
+        ),
+
+        grid.Column(
+            "AnhDaiDien",
+            "Ảnh",
+        format: @<text>
+            <img src="~/Images/@item.AnhDaiDien" width="60" />
+            </text>
+        ),
+
+        grid.Column(
+        header: "Chức năng",
+        format: @<text>
+            
+            
+            @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+            {
+                @Html.ActionLink("Edit", "Edit", new { id = item.MaCongNhan })
+                <span> | </span>
+                @Html.ActionLink("Detail", "Details", new { id = item.MaCongNhan })
+                <span> | </span>
+                @Html.ActionLink("Delete", "Delete", new { id = item.MaCongNhan })
+
+            }
+
+        </text>
+        )
+    }
+)
+
+

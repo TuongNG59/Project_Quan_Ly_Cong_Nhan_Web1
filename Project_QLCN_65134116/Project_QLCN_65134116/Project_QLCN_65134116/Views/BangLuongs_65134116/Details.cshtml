@@ -1,0 +1,63 @@
+﻿@model Project_QLCN_65134116.Models.BangLuong
+@{
+    ViewBag.Title = "Chi tiết bảng lương";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center">CHI TIẾT BẢNG LƯƠNG</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <table class="table table-bordered text-white">
+            <tr>
+                <th>Công nhân</th>
+                <td>@Model.CongNhan.HoTen</td>
+            </tr>
+            <tr>
+                <th>Tháng / Năm</th>
+                <td>@Model.Thang / @Model.Nam</td>
+            </tr>
+            <tr>
+                <th>Số ngày công</th>
+                <td>@Model.SoNgayCong</td>
+            </tr>
+            <tr>
+                <th>Lương cơ bản</th>
+                <td>@String.Format("{0:N0}", Model.LuongCoBan)</td>
+            </tr>
+            <tr>
+                <th>Phụ cấp</th>
+                <td>@String.Format("{0:N0}", Model.PhuCap ?? 0)</td>
+            </tr>
+            <tr>
+                <th>Thưởng</th>
+                <td>@String.Format("{0:N0}", Model.Thuong ?? 0)</td>
+            </tr>
+            <tr>
+                <th>Khấu trừ</th>
+                <td>@String.Format("{0:N0}", Model.KhauTru ?? 0)</td>
+            </tr>
+            <tr class="table">
+                <th>Tổng lương</th>
+                <td>
+                    @{
+                        var tong =
+                            Model.LuongCoBan * Model.SoNgayCong
+                            + (Model.PhuCap ?? 0)
+                            + (Model.Thuong ?? 0)
+                            - (Model.KhauTru ?? 0);
+                    }
+                    <b>@String.Format("{0:N0}", tong)</b>
+                </td>
+            </tr>
+            <tr>
+                <th>Ghi chú</th>
+                <td>@Model.GhiChu</td>
+            </tr>
+        </table>
+
+        <div class="text-center">
+            @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+﻿@model Project_QLCN_65134116.Models.CongNhan
+
+@{
+    ViewBag.Title = "Chi tiết công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center text-uppercase mb-4">
+    👤 Chi tiết công nhân
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow">
+            <div class="card-header text-white"
+                 style="background-color:#1f6fa5;">
+                <strong>Thông tin công nhân</strong>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <!-- Ảnh đại diện -->
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.AnhDaiDien))
+                        {
+                            <img src="~/Images/@Model.AnhDaiDien"
+                                 class="img-thumbnail mb-3"
+                                 style="width:150px; height:150px; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/no-avatar.png"
+                                 class="img-thumbnail mb-3"
+                                 style="width:150px; height:150px;" />
+                        }
+                    </div>
+
+                    <!-- Thông tin -->
+                    <div class="col-md-8">
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>Họ tên:</th>
+                                <td>@Model.HoTen</td>
+                            </tr>
+                            <tr>
+                                <th>Ngày sinh:</th>
+                                <td>
+                                    @(Model.NgaySinh.HasValue
+                                        ? Model.NgaySinh.Value.ToString("dd/MM/yyyy")
+                                        : "")
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Giới tính:</th>
+                                <td>@(Model.GioiTinh ? "Nam" : "Nữ")</td>
+                            </tr>
+                            <tr>
+                                <th>Quốc gia:</th>
+                                <td>@Model.QuocGia</td>
+                            </tr>
+                            <tr>
+                                <th>Số điện thoại:</th>
+                                <td>@Model.SoDienThoai</td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>@Model.Email</td>
+                            </tr>
+                            <tr>
+                                <th>Địa chỉ:</th>
+                                <td>@Model.DiaChi</td>
+                            </tr>
+                            <tr>
+                                <th>Ngày vào làm:</th>
+                                <td>
+                                    @(Model.NgayVaoLam.HasValue
+                                        ? Model.NgayVaoLam.Value.ToString("dd/MM/yyyy")
+                                        : "")
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Bộ phận:</th>
+                                <td>@Model.BoPhan.TenBoPhan</td>
+                            </tr>
+                            <tr>
+                                <th>Chuyên môn:</th>
+                                <td>@Model.ChuyenMon.TenChuyenMon</td>
+                            </tr>
+                            <tr>
+                                <th>Ghi chú:</th>
+                                <td>@Model.GhiChu</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-footer text-center">
+                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                {
+                    @Html.ActionLink("Sửa",
+                        "Edit",
+                        new { id = Model.MaCongNhan },
+                        new { @class = "btn btn-warning" })
+                }
+
+                @Html.ActionLink("Quay lại",
+                    "Index",
+                    null,
+                    new { @class = "btn btn-secondary ml-2" })
+            </div>
+        </div>
+
+    </div>
+</div>

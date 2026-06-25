@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Project_QLCN_65134116.Models.CongNhan>
+
+@{
+    ViewBag.Title = "Danh sách công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center">DANH SÁCH CÔNG NHÂN</h2>
+
+<p>
+    @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+    {
+        @Html.ActionLink("➕ Thêm công nhân", "Create", null, new { @class = "btn btn-success" })
+    }
+
+</p>
+
+<table class="table table-bordered table-hover text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Giới tính</th>
+            <th>Quốc gia</th>
+            <th>Điện thoại</th>
+            <th>Email</th>
+            <th>Địa chỉ</th>
+            <th>Ngày vào làm</th>
+            <th>Ảnh đại diện</th>
+            <th>Ghi chú</th>
+            <th>Bộ phận</th>
+            <th>Chuyên môn</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.HoTen</td>
+
+            <td>
+                @(item.NgaySinh.HasValue
+                ? item.NgaySinh.Value.ToString("dd/MM/yyyy")
+                : "")
+            </td>
+
+            <td>
+                @(item.GioiTinh ? "Nam" : "Nữ")
+            </td>
+
+            <td>@item.QuocGia</td>
+            <td>@item.SoDienThoai</td>
+            <td>@item.Email</td>
+            <td>@item.DiaChi</td>
+
+            <td>
+                @(item.NgayVaoLam.HasValue
+                ? item.NgayVaoLam.Value.ToString("dd/MM/yyyy")
+                : "")
+            </td>
+
+            <td>
+                @if (!string.IsNullOrEmpty(item.AnhDaiDien))
+                {
+                    <img src="~/Images/@item.AnhDaiDien"
+                         width="70" height="70"
+                         style="object-fit:cover; border-radius:5px;" />
+                }
+            </td>
+
+            <td>@item.GhiChu</td>
+            <td>@item.BoPhan.TenBoPhan</td>
+            <td>@item.ChuyenMon.TenChuyenMon</td>
+
+            <td>
+
+                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                {
+                    @Html.ActionLink("Edit", "Edit", new { id = item.MaCongNhan })
+                    <span> | </span>
+                    @Html.ActionLink("Delete", "Delete", new { id = item.MaCongNhan })
+                    <span> | </span>
+                    @Html.ActionLink("Details", "Details", new { id = item.MaCongNhan })
+                }
+            </td>
+        </tr>
+    }
+</table>

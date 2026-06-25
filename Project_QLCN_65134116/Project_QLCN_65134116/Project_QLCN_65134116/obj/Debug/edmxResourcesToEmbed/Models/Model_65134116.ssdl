@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PROJECT_QLCN_65134116Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="BangLuong">
+    <Key>
+      <PropertyRef Name="MaBangLuong" />
+    </Key>
+    <Property Name="MaBangLuong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaCongNhan" Type="int" Nullable="false" />
+    <Property Name="Thang" Type="int" Nullable="false" />
+    <Property Name="Nam" Type="int" Nullable="false" />
+    <Property Name="LuongCoBan" Type="float" Nullable="false" />
+    <Property Name="SoNgayCong" Type="int" Nullable="false" />
+    <Property Name="PhuCap" Type="float" />
+    <Property Name="Thuong" Type="float" />
+    <Property Name="KhauTru" Type="float" />
+    <Property Name="TongLuong" Type="float" StoreGeneratedPattern="Computed" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="BoPhan">
+    <Key>
+      <PropertyRef Name="MaBoPhan" />
+    </Key>
+    <Property Name="MaBoPhan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenBoPhan" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="ChamCong">
+    <Key>
+      <PropertyRef Name="MaChamCong" />
+    </Key>
+    <Property Name="MaChamCong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaCongNhan" Type="int" Nullable="false" />
+    <Property Name="NgayLam" Type="date" Nullable="false" />
+    <Property Name="GioVao" Type="time" Precision="7" />
+    <Property Name="GioRa" Type="time" Precision="7" />
+    <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="ChuyenMon">
+    <Key>
+      <PropertyRef Name="MaChuyenMon" />
+    </Key>
+    <Property Name="MaChuyenMon" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenChuyenMon" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="CongNhan">
+    <Key>
+      <PropertyRef Name="MaCongNhan" />
+    </Key>
+    <Property Name="MaCongNhan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HoTen" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="NgaySinh" Type="date" />
+    <Property Name="GioiTinh" Type="bit" Nullable="false" />
+    <Property Name="QuocGia" Type="nvarchar" MaxLength="50" />
+    <Property Name="SoDienThoai" Type="varchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="DiaChi" Type="nvarchar" MaxLength="255" />
+    <Property Name="NgayVaoLam" Type="date" />
+    <Property Name="MaChuyenMon" Type="int" Nullable="false" />
+    <Property Name="MaBoPhan" Type="int" Nullable="false" />
+    <Property Name="AnhDaiDien" Type="nvarchar" MaxLength="255" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="CongNhan_DuAn">
+    <Key>
+      <PropertyRef Name="MaCongNhan" />
+      <PropertyRef Name="MaDuAn" />
+    </Key>
+    <Property Name="MaCongNhan" Type="int" Nullable="false" />
+    <Property Name="MaDuAn" Type="int" Nullable="false" />
+    <Property Name="VaiTro" Type="nvarchar" MaxLength="100" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="DuAn">
+    <Key>
+      <PropertyRef Name="MaDuAn" />
+    </Key>
+    <Property Name="MaDuAn" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenDuAn" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+    <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
+    <Property Name="NgayBatDau" Type="date" />
+    <Property Name="NgayKetThuc" Type="date" />
+  </EntityType>
+  <EntityType Name="TaiKhoan_65134116">
+    <Key>
+      <PropertyRef Name="MaTK" />
+    </Key>
+    <Property Name="MaTK" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenDangNhap" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MatKhau" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+    <Property Name="VaiTro" Type="nvarchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_BangLuong_CongNhan">
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="BangLuong" Type="Self.BangLuong" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CongNhan">
+        <PropertyRef Name="MaCongNhan" />
+      </Principal>
+      <Dependent Role="BangLuong">
+        <PropertyRef Name="MaCongNhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ChamCong_CongNhan">
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ChamCong" Type="Self.ChamCong" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CongNhan">
+        <PropertyRef Name="MaCongNhan" />
+      </Principal>
+      <Dependent Role="ChamCong">
+        <PropertyRef Name="MaCongNhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CNDA_CongNhan">
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CongNhan_DuAn" Type="Self.CongNhan_DuAn" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CongNhan">
+        <PropertyRef Name="MaCongNhan" />
+      </Principal>
+      <Dependent Role="CongNhan_DuAn">
+        <PropertyRef Name="MaCongNhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CNDA_DuAn">
+    <End Role="DuAn" Type="Self.DuAn" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CongNhan_DuAn" Type="Self.CongNhan_DuAn" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DuAn">
+        <PropertyRef Name="MaDuAn" />
+      </Principal>
+      <Dependent Role="CongNhan_DuAn">
+        <PropertyRef Name="MaDuAn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CongNhan_BoPhan">
+    <End Role="BoPhan" Type="Self.BoPhan" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BoPhan">
+        <PropertyRef Name="MaBoPhan" />
+      </Principal>
+      <Dependent Role="CongNhan">
+        <PropertyRef Name="MaBoPhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CongNhan_ChuyenMon">
+    <End Role="ChuyenMon" Type="Self.ChuyenMon" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CongNhan" Type="Self.CongNhan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ChuyenMon">
+        <PropertyRef Name="MaChuyenMon" />
+      </Principal>
+      <Dependent Role="CongNhan">
+        <PropertyRef Name="MaChuyenMon" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="CongNhan_TimKiem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="HoTen" Type="nvarchar" Mode="In" />
+    <Parameter Name="GioiTinh" Type="bit" Mode="In" />
+    <Parameter Name="QuocGia" Type="nvarchar" Mode="In" />
+    <Parameter Name="MaBoPhan" Type="int" Mode="In" />
+    <Parameter Name="MaChuyenMon" Type="int" Mode="In" />
+  </Function>
+  <EntityContainer Name="PROJECT_QLCN_65134116ModelStoreContainer">
+    <EntitySet Name="BangLuong" EntityType="Self.BangLuong" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BoPhan" EntityType="Self.BoPhan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ChamCong" EntityType="Self.ChamCong" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ChuyenMon" EntityType="Self.ChuyenMon" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CongNhan" EntityType="Self.CongNhan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CongNhan_DuAn" EntityType="Self.CongNhan_DuAn" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DuAn" EntityType="Self.DuAn" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TaiKhoan_65134116" EntityType="Self.TaiKhoan_65134116" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_BangLuong_CongNhan" Association="Self.FK_BangLuong_CongNhan">
+      <End Role="CongNhan" EntitySet="CongNhan" />
+      <End Role="BangLuong" EntitySet="BangLuong" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ChamCong_CongNhan" Association="Self.FK_ChamCong_CongNhan">
+      <End Role="CongNhan" EntitySet="CongNhan" />
+      <End Role="ChamCong" EntitySet="ChamCong" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CNDA_CongNhan" Association="Self.FK_CNDA_CongNhan">
+      <End Role="CongNhan" EntitySet="CongNhan" />
+      <End Role="CongNhan_DuAn" EntitySet="CongNhan_DuAn" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CNDA_DuAn" Association="Self.FK_CNDA_DuAn">
+      <End Role="DuAn" EntitySet="DuAn" />
+      <End Role="CongNhan_DuAn" EntitySet="CongNhan_DuAn" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CongNhan_BoPhan" Association="Self.FK_CongNhan_BoPhan">
+      <End Role="BoPhan" EntitySet="BoPhan" />
+      <End Role="CongNhan" EntitySet="CongNhan" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CongNhan_ChuyenMon" Association="Self.FK_CongNhan_ChuyenMon">
+      <End Role="ChuyenMon" EntitySet="ChuyenMon" />
+      <End Role="CongNhan" EntitySet="CongNhan" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

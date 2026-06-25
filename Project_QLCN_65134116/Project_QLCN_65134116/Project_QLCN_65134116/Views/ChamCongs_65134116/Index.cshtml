@@ -1,0 +1,90 @@
+﻿@model IEnumerable<Project_QLCN_65134116.Models.ChamCong>
+
+@{
+    ViewBag.Title = "Chấm công";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center">CHẤM CÔNG CÔNG NHÂN</h2>
+@if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+{
+    <p class="text-end">
+        @Html.ActionLink(
+            "➕ Chấm công",
+            "Create",
+            "ChamCongs_65134116",
+            null,
+            new { @class = "btn btn-success" }
+        )
+    </p>
+}
+@using (Html.BeginForm("Index", "ChamCongs_65134116", FormMethod.Post))
+{
+    <div class="row">
+
+        <div class="col-md-3">
+            <label>Ngày làm</label>
+            <input type="date" name="ngayLam" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label>Công nhân</label>
+            @Html.DropDownList("maCongNhan", (SelectList)ViewBag.MaCongNhan,
+                "-- Tất cả --", new { @class = "form-control" })
+        </div>
+
+        <div class="col-md-3">
+            <label>Trạng thái</label>
+            <select name="trangThai" class="form-control">
+                <option value="">-- Tất cả --</option>
+                <option value="Làm">Làm</option>
+                <option value="Trễ">Trễ</option>
+                <option value="Nghỉ">Nghỉ</option>
+            </select>
+        </div>
+
+        <div class="col-md-3" style="margin-top:25px">
+            <button type="submit" class="btn btn-primary">🔍 Lọc</button>
+            @Html.ActionLink("Làm mới", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+}
+
+
+<table class="table table-bordered table-hover text-center mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Ngày</th>
+            <th>Công nhân</th>
+            <th>Giờ vào</th>
+            <th>Giờ ra</th>
+            <th>Trạng thái</th>
+            <th>Ghi chú</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NgayLam.ToString("dd/MM/yyyy")</td>
+            <td>@item.CongNhan.HoTen</td>
+            <td>@item.GioVao</td>
+            <td>@item.GioRa</td>
+            <td>@item.TrangThai</td>
+            <td>@item.GhiChu</td>
+            <td>
+                @Html.ActionLink("Detail", "Details", new { id = item.MaChamCong })
+
+                @if (Session["Role"].ToString() == "Admin")
+                {
+                    @: |
+                    @Html.ActionLink("Edit", "Edit", new { id = item.MaChamCong })
+                    @: |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.MaChamCong })
+                }
+            </td>
+        </tr>
+    }
+</table>

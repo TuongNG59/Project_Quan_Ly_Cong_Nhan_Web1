@@ -1,0 +1,75 @@
+﻿@model Project_QLCN_65134116.Models.ChamCong
+
+@{
+    ViewBag.Title = "Chấm công";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center">CHẤM CÔNG CÔNG NHÂN</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal" style="max-width:600px;margin:auto">
+
+        <div class="form-group">
+            <label>Công nhân</label>
+            @Html.DropDownList(
+                "MaCongNhan",
+                (SelectList)ViewBag.MaCongNhan,
+                "-- Chọn công nhân --",
+                new { @class = "form-control" }
+            )
+        </div>
+
+        <div class="form-group">
+            <label>Ngày làm</label>
+            @Html.TextBoxFor(m => m.NgayLam,
+                new { @type = "date", @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Giờ vào</label>
+            @Html.TextBoxFor(m => m.GioVao,
+                new { @type = "time", @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Giờ ra</label>
+            @Html.TextBoxFor(m => m.GioRa,
+                new { @type = "time", @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Trạng thái</label>
+            @Html.DropDownListFor(
+                m => m.TrangThai,
+                new SelectList(new[]
+                {
+                    "Làm",
+                    "Nghỉ",
+                    "Trễ",
+                    "Tăng ca"
+                }),
+                "-- Chọn trạng thái --",
+                new { @class = "form-control" }
+            )
+        </div>
+
+        <div class="form-group">
+            <label>Ghi chú</label>
+            @Html.TextAreaFor(m => m.GhiChu,
+                new { @class = "form-control", rows = 3 })
+        </div>
+        <hr />
+        <div class="form-group text-center">
+            <button type="submit" class="btn btn-success">
+                ✅ Lưu chấm công
+            </button>
+            @Html.ActionLink("Quay lại", "Index", null,
+                new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+}

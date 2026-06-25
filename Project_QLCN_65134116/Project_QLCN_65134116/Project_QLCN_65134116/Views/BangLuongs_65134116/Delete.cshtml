@@ -1,0 +1,19 @@
+﻿@model Project_QLCN_65134116.Models.BangLuong
+@{
+    ViewBag.Title = "Xóa bảng lương";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2 class="text-center text-danger">XÁC NHẬN XÓA BẢNG LƯƠNG</h2>
+
+<div class="text-center">
+    <p>Bạn có chắc muốn xóa bảng lương của:</p>
+    <h4>@Model.CongNhan.HoTen - @Model.Thang/@Model.Nam</h4>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

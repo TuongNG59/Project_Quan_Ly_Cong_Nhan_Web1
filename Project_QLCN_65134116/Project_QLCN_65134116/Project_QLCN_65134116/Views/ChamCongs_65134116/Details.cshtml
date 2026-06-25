@@ -1,0 +1,42 @@
+﻿@model Project_QLCN_65134116.Models.ChamCong
+@{
+    ViewBag.Title = "Chi tiết chấm công";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<div class="container mt-4" style="max-width:900px">
+    <h2 class="text-center text-uppercase mb-4">Chi tiết chấm công</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th width="30%">Công nhân</th>
+            <td>@Model.CongNhan.HoTen</td>
+        </tr>
+        <tr>
+            <th>Ngày làm</th>
+            <td>@Model.NgayLam.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <th>Giờ vào</th>
+            <td>@Model.GioVao</td>
+        </tr>
+        <tr>
+            <th>Giờ ra</th>
+            <td>@Model.GioRa</td>
+        </tr>
+        <tr>
+            <th>Trạng thái</th>
+            <td>
+                <span class="badge bg-info">@Model.TrangThai</span>
+            </td>
+        </tr>
+        <tr>
+            <th>Ghi chú</th>
+            <td>@Model.GhiChu</td>
+        </tr>
+    </table>
+
+    <div class="text-center">
+        @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

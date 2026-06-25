@@ -1,0 +1,92 @@
+﻿@model Project_QLCN_65134116.Models.CongNhan
+
+@{
+    ViewBag.Title = "Xóa công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <strong>Bạn có chắc chắn muốn xóa công nhân này?</strong>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <!-- Ảnh đại diện -->
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.AnhDaiDien))
+                        {
+                            <img src="~/Images/@Model.AnhDaiDien"
+                                 class="img-thumbnail mb-3"
+                                 style="width:140px; height:140px; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/no-avatar.png"
+                                 class="img-thumbnail mb-3"
+                                 style="width:140px; height:140px;" />
+                        }
+                    </div>
+
+                    <!-- Thông tin -->
+                    <div class="col-md-8">
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>Họ tên:</th>
+                                <td>@Model.HoTen</td>
+                            </tr>
+                            <tr>
+                                <th>Giới tính:</th>
+                                <td>@(Model.GioiTinh ? "Nam" : "Nữ")</td>
+                            </tr>
+                            <tr>
+                                <th>Ngày sinh:</th>
+                                <td>
+                                    @(Model.NgaySinh.HasValue
+                                        ? Model.NgaySinh.Value.ToString("dd/MM/yyyy")
+                                        : "")
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Bộ phận:</th>
+                                <td>@Model.BoPhan.TenBoPhan</td>
+                            </tr>
+                            <tr>
+                                <th>Chuyên môn:</th>
+                                <td>@Model.ChuyenMon.TenChuyenMon</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    <strong>Lưu ý:</strong>
+                    Sau khi xóa, dữ liệu công nhân sẽ <b>không thể khôi phục</b>.
+                </div>
+            </div>
+
+            <div class="card-footer text-center">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <input type="submit"
+                           value="Xóa"
+                           class="btn btn-danger" />
+
+                    @Html.ActionLink("Hủy",
+                        "Index",
+                        null,
+                        new { @class = "btn btn-secondary ml-2" })
+                }
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Project_QLCN_65134116.Models.BangLuong>
+
+@{
+    ViewBag.Title = "Bảng lương công nhân";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<h2>BẢNG LƯƠNG CÔNG NHÂN</h2>
+@if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+{
+    <p>
+        @Html.ActionLink("➕ Tính lương", "Create", null, new { @class = "btn btn-success" })
+    </p>
+}
+
+<table class="table table-bordered table-hover text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Họ tên</th>
+            <th>Tháng</th>
+            <th>Năm</th>
+            <th>Số ngày công</th>
+            <th>Lương cơ bản</th>
+            <th>Phụ cấp</th>
+            <th>Thưởng</th>
+            <th>Khấu trừ</th>
+            <th><b>Tổng lương</b></th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CongNhan.HoTen</td>
+            <td>@item.Thang</td>
+            <td>@item.Nam</td>
+            <td>@item.SoNgayCong</td>
+
+            <td>@String.Format("{0:N0}", item.LuongCoBan)</td>
+            <td>@String.Format("{0:N0}", item.PhuCap)</td>
+            <td>@String.Format("{0:N0}", item.Thuong)</td>
+            <td>@String.Format("{0:N0}", item.KhauTru)</td>
+
+            <td>
+                @{
+                    var tongLuong =
+                        item.LuongCoBan * item.SoNgayCong
+                        + (item.PhuCap ?? 0)
+                        + (item.Thuong ?? 0)
+                        - (item.KhauTru ?? 0);
+                }
+                @String.Format("{0:N0}", tongLuong)
+            </td>
+
+
+            <td>
+
+
+                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                {
+                    @: |
+                    @Html.ActionLink("Detail", "Details", new { id = item.MaBangLuong })
+                    @: |
+                    @Html.ActionLink("Edit", "Edit", new { id = item.MaBangLuong })
+                    @: |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.MaBangLuong })
+                }
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,45 @@
+﻿@model Project_QLCN_65134116.Models.ChamCong
+@{
+    ViewBag.Title = "Sửa chấm công";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134116.cshtml";
+}
+
+<div class="container mt-4" style="max-width:900px">
+    <h2 class="text-center text-uppercase mb-4">Sửa chấm công</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.MaChamCong)
+
+        <div class="form-group mb-3">
+            <label>Công nhân</label>
+            @Html.DropDownList("MaCongNhan", null, new { @class = "form-control", disabled = "disabled" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Ngày làm</label>
+            @Html.EditorFor(m => m.NgayLam, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Giờ vào</label>
+            @Html.EditorFor(m => m.GioVao, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Giờ ra</label>
+            @Html.EditorFor(m => m.GioRa, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Ghi chú</label>
+            @Html.TextAreaFor(m => m.GhiChu, new { @class = "form-control", rows = 3 })
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">💾 Lưu</button>
+            @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

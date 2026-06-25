@@ -1,0 +1,19 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_LayoutAuth_65134116.cshtml";
+}
+
+<div class="auth-box">
+    <h2>ĐĂNG NHẬP HỆ THỐNG</h2>
+
+    @using (Html.BeginForm("Login", "TaiKhoans_65134116", FormMethod.Post))
+    {
+        <label>Tên đăng nhập</label>
+        <input type="text" name="tenDangNhap" required />
+
+        <label>Mật khẩu</label>
+        <input type="password" name="matKhau" required />
+
+        <button type="submit">ĐĂNG NHẬP</button>
+    }
+</div>
